@@ -1,0 +1,206 @@
+[
+  {
+    "updatedAt": "2026-11-30T03:59:14.116Z",
+    "createdAt": "2026-11-30T03:50:16.439Z",
+    "id": "XE3kDWKFkyCkffO3",
+    "name": "01-classify-rule",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          -512,
+          -80
+        ],
+        "id": "708b40d4-1528-4714-b401-fbf9d44a860b",
+        "name": "When clicking ‘Execute workflow’"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "0b4b1f8e-45f2-4d57-a2b5-5386e58e0e53",
+                "name": "message",
+                "value": "ผ้าขาดไม่ได้",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          -288,
+          -80
+        ],
+        "id": "e79f1772-7010-4983-a61e-9b360013d926",
+        "name": "Edit Fields"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "ff41fae0-6dc8-438e-8d52-4cbc5921fd6e",
+                "leftValue": "={{ $json.message }}",
+                "rightValue": "ไม่ได้",
+                "operator": {
+                  "type": "string",
+                  "operation": "contains"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          -64,
+          -80
+        ],
+        "id": "0db5d2bc-08d9-40f5-bc0c-24cebe72c4d9",
+        "name": "If"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "0b4b1f8e-45f2-4d57-a2b5-5386e58e0e53",
+                "name": "category",
+                "value": "ร้องเรียน",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          160,
+          -176
+        ],
+        "id": "7d1227cf-1596-428f-bc56-de9896755b32",
+        "name": "Edit Fields1"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "0b4b1f8e-45f2-4d57-a2b5-5386e58e0e53",
+                "name": "category",
+                "value": "อื่นๆ",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          160,
+          32
+        ],
+        "id": "2bbf9659-b7aa-45cf-ae61-d1569b7b78e6",
+        "name": "Edit Fields2"
+      }
+    ],
+    "connections": {
+      "When clicking ‘Execute workflow’": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields": {
+        "main": [
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields1",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Edit Fields2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "staticData": null,
+    "meta": null,
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "bbea4db2-a76f-4a56-a5db-63169bff37d0",
+    "activeVersionId": null,
+    "versionCounter": 39,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-11-30T03:50:16.445Z",
+        "createdAt": "2026-11-30T03:50:16.445Z",
+        "role": "workflow:owner",
+        "workflowId": "XE3kDWKFkyCkffO3",
+        "projectId": "oHAC2Y65CfNhvSuI",
+        "project": {
+          "updatedAt": "2026-11-30T03:40:55.982Z",
+          "createdAt": "2026-11-30T03:39:21.684Z",
+          "id": "oHAC2Y65CfNhvSuI",
+          "name": "Apichok Muangklam <mu.apichok_st@tni.ac.th>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "e62d502d-a70e-4418-9c70-f88906b3b651"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]
